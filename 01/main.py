@@ -1,5 +1,5 @@
 from typing import Union
-
+from services import sumar
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -16,4 +16,6 @@ def read_root():
 
 @app.get("/sumar/{a}/{b}")
 def sumar_service(a: int, b: int):
-    return {"suma":  a + b}
+    
+    X = sumar(a,b)
+    return {X}
